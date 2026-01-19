@@ -1,0 +1,12 @@
+server:
+  port: 8081
+spring:
+  ai:
+    # mcp配置
+    mcp:
+      server:
+        enabled: true
+        name: spring-ai-mcp-server
+        type: async
+        sse-endpoint: /sse
+
