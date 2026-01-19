@@ -1,6 +1,5 @@
 package com.hutu.client;
 
-import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.http.HttpUtil;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
@@ -15,7 +14,6 @@ import org.springframework.ai.reader.TextReader;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import reactor.core.publisher.Flux;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -186,6 +184,13 @@ class SpringAiMcpApplicationTests {
                 .call()
                 .content();
         System.out.println(content);
+    }
+
+    @Test
+    void mcpTest() {
+        System.out.println(chatClient.prompt("伦敦现在几点了")
+                .call()
+                .content());
     }
 
 

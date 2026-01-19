@@ -8,7 +8,7 @@ spring:
         options:
           # 温度参数（控制随机性，0-1，值越高越随机）
           temperature: 0.7
-          model: deepseek-r1:7b
+          model: qwen2.5:7b
       embedding:
         model: nomic-embed-text
     # 向量数据库配置
@@ -27,12 +27,16 @@ spring:
       client:
         enabled: true
         name: spring-ai-mcp-client
-        type: sync
+        type: async
         # mcp客户端配置,本地配置
         stdio:
           servers-configuration: classpath:mcp-servers.json
-
-
+        # mcp客户端配置,远程配置
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8081
+              sse-endpoint: /sse
 
   datasource:
     url: jdbc:postgresql://localhost:15432/ai-rag-knowledge
